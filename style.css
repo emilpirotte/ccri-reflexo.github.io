@@ -326,6 +326,18 @@ footer p {
     .menu-toggle {
         display: block;
     }
+    .logo img {
+        height: 38px;
+    }
+
+    .hero-card {
+        padding: 1.8rem 1.3rem;
+    }
+
+    .hero-card h1 {
+        font-size: 1.75rem;
+    }
+
 
     .nav-links {
         display: none;
