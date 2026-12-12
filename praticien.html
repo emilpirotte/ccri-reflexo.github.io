@@ -21,18 +21,33 @@
         .profile-grid { display: grid; grid-template-columns: 350px 1fr; gap: 3rem; align-items: start; }
         img.portrait { width: 100%; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
         h2 { color: var(--primary); margin-bottom: 1rem; font-size: 1.7rem; }
+
+        /* Section Formations */
+        .training-section { margin-top: 3.5rem; background: var(--secondary); padding: 2.5rem; border-radius: 12px; }
+        .training-header { margin-bottom: 1.8rem; }
+        .training-header a { color: var(--primary); font-weight: 600; text-decoration: underline; }
+        .training-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .training-card { background: var(--white); padding: 1.6rem; border-radius: 10px; border-top: 4px solid var(--primary); box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+        .training-badge { display: inline-block; background: var(--secondary); color: var(--primary); font-size: 0.85rem; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 20px; margin-bottom: 0.7rem; }
+        .training-card h3 { color: var(--text); font-size: 1.15rem; margin-bottom: 0.5rem; }
+        .training-card p { font-size: 0.95rem; color: #555; }
+
+        /* Valeurs */
         .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
         .value-box { background: var(--secondary); padding: 1.5rem; border-radius: 10px; }
         .value-box h3 { color: var(--primary); margin-bottom: 0.5rem; }
-        .btn { display: inline-block; background: var(--primary); color: var(--white); padding: 0.8rem 1.6rem; border-radius: 30px; text-decoration: none; font-weight: 600; margin-top: 1.5rem; }
+        .btn { display: inline-block; background: var(--primary); color: var(--white); padding: 0.8rem 1.6rem; border-radius: 30px; text-decoration: none; font-weight: 600; margin-top: 1.5rem; transition: background 0.3s; }
+        .btn:hover { background: var(--primary-dark); }
         footer { background: var(--text); color: var(--white); text-align: center; padding: 2.5rem 1.5rem; margin-top: 2rem; }
         footer p { color: #ccc; font-size: 0.9rem; margin-top: 0.5rem; }
+
         @media (max-width: 768px) {
             .menu-toggle { display: block; }
             .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); padding: 1.5rem; box-shadow: 0 5px 10px rgba(0,0,0,0.1); text-align: center; }
             .nav-links.open { display: flex; }
-            .profile-grid, .values-grid { grid-template-columns: 1fr; }
+            .profile-grid, .training-grid, .values-grid { grid-template-columns: 1fr; }
             img.portrait { max-width: 320px; margin: 0 auto; display: block; }
+            .training-section { padding: 1.5rem; }
         }
     </style>
 </head>
@@ -54,28 +69,49 @@
 
 <div class="page-banner">
     <h1>Votre Réflexologue</h1>
-    <p>Parcours, approche et philosophie d'accompagnement</p>
+    <p>Parcours, formations et philosophie d'accompagnement</p>
 </div>
 
 <section>
     <div class="profile-grid">
         <div>
-            <!-- Remplacez l'URL par 'images/portrait.jpg' -->
+            <!-- Remplacez l'URL par 'images/portrait.jpg' une fois votre photo ajoutée -->
             <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Portrait du réflexologue" class="portrait">
         </div>
         <div>
             <h2>Bienvenue dans mon cabinet</h2>
-            <p>Passionné(e) par les approches naturelles de santé et le mieux-être global, je me suis formé(e) à la réflexologie plantaire et palmaire afin d'offrir un accompagnement respectueux du rythme et de l'histoire de chacun.</p>
+            <p>Passionné par les approches naturelles de santé et le mieux-être global, je me suis formé à la réflexologie afin d'offrir un accompagnement respectueux du rythme et de l'histoire de chacun.</p>
             <br>
             <p>Chaque séance débute par un temps d'écoute bienveillant permettant de cerner vos attentes, votre niveau de fatigue ou vos tensions physiques. Le protocole est ensuite entièrement personnalisé pour répondre aux besoins précis de votre corps le jour de la rencontre.</p>
-            <br>
-            <h3>Formations & Certifications</h3>
-            <ul style="margin-left: 1.2rem; margin-top: 0.5rem;">
-                <li>Certificat en Réflexologie Plantaire et Palmaire — [Nom de votre école / organisme]</li>
-                <li>Formation complémentaire en gestion du stress et relaxation</li>
-                <li>Membre [Nom d'une éventuelle fédération, ex: BeVo / Fédération Belge des Réflexologues]</li>
-            </ul>
-            <a href="contact.html" class="btn">Me contacter</a>
+            <a href="contact.html" class="btn">Prendre rendez-vous</a>
+        </div>
+    </div>
+
+    <!-- Chapitre Formations suivies -->
+    <div class="training-section">
+        <div class="training-header">
+            <h2>Formations suivies</h2>
+            <p>Cursus complet en réflexologie suivi au sein de l'<a href="https://www.academiedubienetre.be/fr/formations" target="_blank" rel="noopener noreferrer">Académie du Bien-Être</a> :</p>
+        </div>
+
+        <div class="training-grid">
+            <div class="training-card">
+                <span class="training-badge">Niveau 1</span>
+                <h3>Réflexologie plantaire</h3>
+                <p>Apprentissage de l'anatomie du pied, de la cartographie complète des zones réflexes plantaires et des protocoles fondamentaux de relaxation et d'harmonisation.</p>
+            </div>
+
+            <div class="training-card">
+                <span class="training-badge">Niveau 2</span>
+                <h3>Les autres réflexologies</h3>
+                <p>Approfondissement des approches complémentaires (réflexologie palmaire, faciale et crânienne) pour adapter les soins à chaque profil et sensibilité.</p>
+            </div>
+
+            <div class="training-card">
+                <span class="training-badge">Niveau 3</span>
+                <h3>Niveau professionnel</h3>
+                <p>Maîtrise des bilans réflexologiques personnalisés, accompagnement de problématiques spécifiques, déontologie et pratique professionnelle en cabinet.</p>
+            </div>
         </div>
     </div>
 
