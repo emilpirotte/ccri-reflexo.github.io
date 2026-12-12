@@ -15,39 +15,44 @@
         .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; }
         .nav-links a:hover, .nav-links a.active { color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 4px; }
         .menu-toggle { display: none; background: none; border: none; font-size: 1.8rem; color: var(--primary); cursor: pointer; }
+        
         .page-banner { background: var(--secondary); padding: 3.5rem 1.5rem; text-align: center; }
         .page-banner h1 { color: var(--primary); font-size: 2.2rem; margin-bottom: 0.5rem; }
-        section { max-width: 1100px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+        
+        .container { max-width: 1100px; margin: 0 auto; padding: 3.5rem 1.5rem; }
         .profile-grid { display: grid; grid-template-columns: 350px 1fr; gap: 3rem; align-items: start; }
         img.portrait { width: 100%; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
         h2 { color: var(--primary); margin-bottom: 1rem; font-size: 1.7rem; }
 
-        /* Section Formations */
-        .training-section { margin-top: 3.5rem; background: var(--secondary); padding: 2.5rem; border-radius: 12px; }
-        .training-header { margin-bottom: 1.8rem; }
-        .training-header a { color: var(--primary); font-weight: 600; text-decoration: underline; }
-        .training-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-        .training-card { background: var(--white); padding: 1.6rem; border-radius: 10px; border-top: 4px solid var(--primary); box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
-        .training-badge { display: inline-block; background: var(--secondary); color: var(--primary); font-size: 0.85rem; font-weight: 700; padding: 0.25rem 0.7rem; border-radius: 20px; margin-bottom: 0.7rem; }
-        .training-card h3 { color: var(--text); font-size: 1.15rem; margin-bottom: 0.5rem; }
-        .training-card p { font-size: 0.95rem; color: #555; }
-
         /* Valeurs */
-        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
         .value-box { background: var(--secondary); padding: 1.5rem; border-radius: 10px; }
         .value-box h3 { color: var(--primary); margin-bottom: 0.5rem; }
+
+        /* Bloc séparé : Formations suivies */
+        .training-block { background: var(--secondary); padding: 4rem 1.5rem; margin-top: 1rem; border-top: 1px solid #e5e0d5; }
+        .training-inner { max-width: 1100px; margin: 0 auto; }
+        .training-header { margin-bottom: 2rem; text-align: center; }
+        .training-header a { color: var(--primary); font-weight: 600; text-decoration: underline; }
+        .training-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .training-card { background: var(--white); padding: 1.8rem; border-radius: 10px; border-top: 4px solid var(--primary); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .training-badge { display: inline-block; background: var(--secondary); color: var(--primary); font-size: 0.85rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 20px; margin-bottom: 0.8rem; }
+        .training-card h3 { color: var(--text); font-size: 1.15rem; margin-bottom: 0.6rem; }
+        .training-card p { font-size: 0.95rem; color: #555; }
+
         .btn { display: inline-block; background: var(--primary); color: var(--white); padding: 0.8rem 1.6rem; border-radius: 30px; text-decoration: none; font-weight: 600; margin-top: 1.5rem; transition: background 0.3s; }
         .btn:hover { background: var(--primary-dark); }
-        footer { background: var(--text); color: var(--white); text-align: center; padding: 2.5rem 1.5rem; margin-top: 2rem; }
+        
+        footer { background: var(--text); color: var(--white); text-align: center; padding: 2.5rem 1.5rem; }
         footer p { color: #ccc; font-size: 0.9rem; margin-top: 0.5rem; }
 
         @media (max-width: 768px) {
             .menu-toggle { display: block; }
             .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); padding: 1.5rem; box-shadow: 0 5px 10px rgba(0,0,0,0.1); text-align: center; }
             .nav-links.open { display: flex; }
-            .profile-grid, .training-grid, .values-grid { grid-template-columns: 1fr; }
+            .profile-grid, .values-grid, .training-grid { grid-template-columns: 1fr; }
             img.portrait { max-width: 320px; margin: 0 auto; display: block; }
-            .training-section { padding: 1.5rem; }
+            .training-block { padding: 3rem 1.5rem; }
         }
     </style>
 </head>
@@ -69,10 +74,11 @@
 
 <div class="page-banner">
     <h1>Votre Réflexologue</h1>
-    <p>Parcours, formations et philosophie d'accompagnement</p>
+    <p>Parcours, approche et formations</p>
 </div>
 
-<section>
+<!-- Bloc 1 : Présentation et Valeurs -->
+<section class="container">
     <div class="profile-grid">
         <div>
             <!-- Remplacez l'URL par 'images/portrait.jpg' une fois votre photo ajoutée -->
@@ -87,7 +93,6 @@
         </div>
     </div>
 
-
     <div class="values-grid">
         <div class="value-box">
             <h3>Écoute & Bienveillance</h3>
@@ -101,13 +106,17 @@
             <h3>Complémentarité</h3>
             <p>Un accompagnement en harmonie avec votre parcours de santé et les recommandations médicales.</p>
         </div>
-    </div>        
-    <!-- Chapitre Formations suivies -->
-    <div class="training-section">
+    </div>
+</section>
+
+<!-- Bloc 2 séparé : Formations suivies -->
+<section class="training-block">
+    <div class="training-inner">
         <div class="training-header">
             <h2>Formations suivies</h2>
             <p>Cursus complet en réflexologie suivi au sein de l'<a href="https://www.academiedubienetre.be/fr/formations" target="_blank" rel="noopener noreferrer">Académie du Bien-Être</a> :</p>
         </div>
+
         <div class="training-grid">
             <div class="training-card">
                 <span class="training-badge">Niveau 1</span>
@@ -128,8 +137,6 @@
             </div>
         </div>
     </div>
-
-
 </section>
 
 <footer>
