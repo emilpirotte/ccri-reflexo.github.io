@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonie &amp; Réflexologie — Cabinet de Réflexologie Plantaire et Palmaire</title>
+    <!-- Chargement de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Polices Google Fonts : Inter pour la lisibilité et Cormorant Garamond pour une touche apaisante -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Configuration personnalisée de Tailwind pour la palette naturelle -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            50: '#F2F6F3',
+                            100: '#E2ECE5',
+                            200: '#C5D9CC',
+                            500: '#6B8E78',
+                            600: '#557562',
+                            700: '#425C4D',
+                        },
+                        beige: {
+                            50: '#FAF9F6',
+                            100: '#F5F1EA',
+                            200: '#EAE3D5',
+                            300: '#DCD1BC',
+                        },
+                        charcoal: {
+                            700: '#4A504C',
+                            800: '#373C39',
+                            900: '#252926',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Styles complémentaires pour des transitions douces */
+        body {
+            background-color: #FAF9F6;
+            color: #252926;
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.7s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-sage-200 selection:text-charcoal-900">
+
+    <!-- Barre de navigation fixe -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-beige-50/90 backdrop-blur-md border-b border-beige-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#accueil" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-full bg-sage-100 flex items-center justify-center text-sage-600 group-hover:bg-sage-500 group-hover:text-white transition-colors duration-300">
+                        <!-- Icône SVG feuille / bien-être -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 21c-4-4-7-7.5-7-11.5A7 7 0 0112 2a7 7 0 017 7.5c0 4-3 7.5-7 11.5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 21V9m0 4l3-3m-3 6l-3-3"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-semibold tracking-tight text-charcoal-900 block leading-none">Harmonie</span>
+                        <span class="text-[11px] uppercase tracking-widest text-sage-600 font-medium">Réflexologie</span>
+                    </div>
+                </a>
+
+                <!-- Liens de navigation (Ordinateur) -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#accueil" class="text-sm font-medium text-charcoal-700 hover:text-sage-600 transition-colors">Accueil</a>
+                    <a href="#reflexologie" class="text-sm font-medium text-charcoal-700 hover:text-sage-600 transition-colors">La réflexologie</a>
+                    <a href="#tarifs" class="text-sm font-medium text-charcoal-700 hover:text-sage-600 transition-colors">Séances &amp; Tarifs</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-full bg-sage-600 text-white text-sm font-medium hover:bg-sage-700 transition-all shadow-sm hover:shadow">
+                        Prendre rendez-vous
+                    </a>
+                </nav>
+
+                <!-- Bouton menu mobile -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-charcoal-700 hover:bg-beige-200/60 focus:outline-none" aria-label="Ouvrir le menu">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu mobile déroulant -->
+        <div id="mobile-menu" class="hidden md:hidden bg-beige-50 border-b border-beige-200 px-4 pt-2 pb-6 space-y-2 shadow-sm">
+            <a href="#accueil" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal-800 hover:bg-sage-50 hover:text-sage-700 transition-colors">Accueil</a>
+            <a href="#reflexologie" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal-800 hover:bg-sage-50 hover:text-sage-700 transition-colors">La réflexologie</a>
+            <a href="#tarifs" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal-800 hover:bg-sage-50 hover:text-sage-700 transition-colors">Séances &amp; Tarifs</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 mt-2 rounded-xl text-center text-base font-medium bg-sage-600 text-white hover:bg-sage-700 transition-colors">Prendre rendez-vous</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section Héro -->
+        <section id="accueil" class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+            <!-- Formes décoratives douces en arrière-plan -->
+            <div class="absolute top-20 right-0 -z-10 w-72 h-72 sm:w-96 sm:h-96 bg-sage-100/70 rounded-full blur-3xl opacity-80"></div>
+            <div class="absolute bottom-0 left-0 -z-10 w-64 h-64 sm:w-80 sm:h-80 bg-beige-200/70 rounded-full blur-3xl opacity-80"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center fade-in-up">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-sage-100 text-sage-700 text-xs font-medium tracking-wider uppercase mb-6">
+                        Bien-être naturel &amp; Équilibre global
+                    </span>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-charcoal-900 leading-tight mb-6">
+                        Retrouvez votre équilibre intérieur grâce à la <span class="text-sage-600 italic font-normal">réflexologie</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-charcoal-700 leading-relaxed mb-10 font-light">
+                        Offrez à votre corps et à votre esprit une parenthèse de sérénité. Par des pressions douces et ciblées sur les zones réflexes, la réflexologie libère les tensions et stimule vos capacités naturelles d'auto-régulation.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-full bg-sage-600 text-white font-medium hover:bg-sage-700 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                            Prendre rendez-vous
+                        </a>
+                        <a href="#reflexologie" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white border border-beige-300 text-charcoal-800 font-medium hover:bg-beige-100 transition-all">
+                            Découvrir la pratique
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section La réflexologie & ses bienfaits -->
+        <section id="reflexologie" class="py-20 lg:py-28 bg-beige-100/60 border-y border-beige-200/60">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- En-tête de section -->
+                <div class="max-w-2xl mx-auto text-center mb-16">
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal-900 mb-4">
+                        Une approche douce et holistique
+                    </h2>
+                    <p class="text-charcoal-700 leading-relaxed">
+                        Chaque partie du corps est représentée sur nos pieds, nos mains et notre visage. En stimulant ces points précis, nous agissons à distance sur les organes et les systèmes nerveux.
+                    </p>
+                </div>
+
+                <!-- Les pratiques (Plantaire, Palmaire, Crânio-faciale) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+                    <!-- Carte 1 -->
+                    <div class="bg-beige-50 rounded-2xl p-8 border border-beige-200 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-sage-100 text-sage-600 flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-charcoal-900 mb-3">Réflexologie plantaire</h3>
+                        <p class="text-charcoal-700 text-sm leading-relaxed">
+                            La plus pratiquée : le pied compte plus de 7 200 terminaisons nerveuses. Idéale pour un rééquilibrage profond, relancer la circulation et apaiser le système digestif ou nerveux.
+                        </p>
+                    </div>
+
+                    <!-- Carte 2 -->
+                    <div class="bg-beige-50 rounded-2xl p-8 border border-beige-200 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-sage-100 text-sage-600 flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M7 11.5V14m0-2.5v-6a1.5 1.5 0 113 0m-3 6a1.5 1.5 0 00-3 0v2a7.5 7.5 0 0015 0v-5a1.5 1.5 0 00-3 0m-6-3V11m0-5.5v-1a1.5 1.5 0 013 0v1m0 0V11m0-5.5a1.5 1.5 0 013 0v3m0 0V11"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-charcoal-900 mb-3">Réflexologie palmaire</h3>
+                        <p class="text-charcoal-700 text-sm leading-relaxed">
+                            Douce et accessible à tous, elle s'exerce sur les mains. Particulièrement recommandée pour les personnes âgées, les enfants ou en cas de sensibilité au niveau des pieds.
+                        </p>
+                    </div>
+
+                    <!-- Carte 3 -->
+                    <div class="bg-beige-50 rounded-2xl p-8 border border-beige-200 shadow-sm hover:shadow-md transition-shadow">
+                        <div class="w-12 h-12 rounded-xl bg-sage-100 text-sage-600 flex items-center justify-center mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-charcoal-900 mb-3">Réflexologie crânio-faciale</h3>
+                        <p class="text-charcoal-700 text-sm leading-relaxed">
+                            Un moment de lâcher-prise immédiat. Elle cible le visage et le cuir chevelu pour soulager les maux de tête, les tensions de la mâchoire et la fatigue mentale.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Les bienfaits -->
+                <div class="bg-white rounded-3xl p-8 sm:p-12 border border-beige-200 shadow-sm">
+                    <div class="text-center mb-10">
+                        <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-charcoal-900">Les bienfaits au quotidien</h3>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="text-center">
+                            <div class="w-10 h-10 mx-auto rounded-full bg-sage-50 text-sage-600 flex items-center justify-center mb-3 font-serif text-xl font-semibold">1</div>
+                            <h4 class="font-medium text-charcoal-900 mb-1">Gestion du stress</h4>
+                            <p class="text-sm text-charcoal-700">Apaise le mental, réduit l'anxiété et favorise un relâchement profond.</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-10 h-10 mx-auto rounded-full bg-sage-50 text-sage-600 flex items-center justify-center mb-3 font-serif text-xl font-semibold">2</div>
+                            <h4 class="font-medium text-charcoal-900 mb-1">Sommeil réparateur</h4>
+                            <p class="text-sm text-charcoal-700">Facilite l'endormissement et améliore la qualité du repos nocturne.</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-10 h-10 mx-auto rounded-full bg-sage-50 text-sage-600 flex items-center justify-center mb-3 font-serif text-xl font-semibold">3</div>
+                            <h4 class="font-medium text-charcoal-900 mb-1">Équilibre &amp; Vitalité</h4>
+                            <p class="text-sm text-charcoal-700">Soutient le système immunitaire et harmonise la circulation énergétique.</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-10 h-10 mx-auto rounded-full bg-sage-50 text-sage-600 flex items-center justify-center mb-3 font-serif text-xl font-semibold">4</div>
+                            <h4 class="font-medium text-charcoal-900 mb-1">Tensions physiques</h4>
+                            <p class="text-sm text-charcoal-700">Aide à dénouer les tensions musculaires, dorsales et articulaires.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Séances & Tarifs -->
+        <section id="tarifs" class="py-20 lg:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mx-auto text-center mb-16">
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal-900 mb-4">
+                        Séances &amp; Tarifs
+                    </h2>
+                    <p class="text-charcoal-700 leading-relaxed">
+                        Chaque séance débute par un temps d'échange bienveillant afin d'adapter le soin à vos besoins du moment.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                    <!-- Tarif 1 : Découverte -->
+                    <div class="bg-white rounded-3xl p-8 border border-beige-200 shadow-sm flex flex-col justify-between hover:border-sage-300 transition-colors">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-serif text-2xl font-semibold text-charcoal-900">Séance Découverte</h3>
+                                <span class="px-3 py-1 rounded-full bg-beige-100 text-charcoal-700 text-xs font-medium">45 min</span>
+                            </div>
+                            <div class="mb-6">
+                                <span class="text-4xl font-serif font-semibold text-sage-600">50 €</span>
+                            </div>
+                            <p class="text-sm text-charcoal-700 mb-6 leading-relaxed">
+                                Idéale pour une première approche de la réflexologie ou pour cibler une zone spécifique (palmaire ou plantaire).
+                            </p>
+                            <ul class="space-y-3 text-sm text-charcoal-700 mb-8">
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-sage-500 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Bilan rapide de vos besoins
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-sage-500 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Soin ciblé de 35 minutes
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-sage-500 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Tisane offerte en fin de séance
+                                </li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="selectSession('Séance Découverte (45 min - 50 €)')" class="w-full py-3.5 px-6 rounded-full border border-sage-600 text-sage-700 font-medium hover:bg-sage-50 transition-colors">
+                            Choisir cette séance
+                        </button>
+                    </div>
+
+                    <!-- Tarif 2 : Séance Complète (Mise en avant) -->
+                    <div class="bg-sage-600 text-white rounded-3xl p-8 shadow-lg flex flex-col justify-between relative transform md:-translate-y-2">
+                        <span class="absolute top-0 right-8 -translate-y-1/2 px-3 py-1 rounded-full bg-beige-200 text-charcoal-900 text-xs font-semibold uppercase tracking-wider shadow-sm">
+                            La plus demandée
+                        </span>
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-serif text-2xl font-semibold text-white">Séance Complète</h3>
+                                <span class="px-3 py-1 rounded-full bg-sage-500 text-white text-xs font-medium">1h15</span>
+                            </div>
+                            <div class="mb-6">
+                                <span class="text-4xl font-serif font-semibold text-white">70 €</span>
+                            </div>
+                            <p class="text-sm text-sage-100 mb-6 leading-relaxed">
+                                Un soin complet et personnalisé pour un rééquilibrage global du corps et un apaisement durable du système nerveux.
+                            </p>
+                            <ul class="space-y-3 text-sm text-sage-50 mb-8">
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-sage-200 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Échange approfondi &amp; bilan personnalisé
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-sage-200 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Soin complet de 60 minutes
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-sage-200 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Conseils d'auto-stimulation à la maison
+                                </li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="selectSession('Séance Complète (1h15 - 70 €)')" class="w-full py-3.5 px-6 rounded-full bg-white text-sage-700 font-medium hover:bg-beige-100 transition-colors shadow-sm">
+                            Choisir cette séance
+                        </button>
+                    </div>
+
+                    <!-- Tarif 3 : Forfait Suivi -->
+                    <div class="bg-white rounded-3xl p-8 border border-beige-200 shadow-sm flex flex-col justify-between hover:border-sage-300 transition-colors">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <h3 class="font-serif text-2xl font-semibold text-charcoal-900">Forfait Suivi</h3>
+                                <span class="px-3 py-1 rounded-full bg-beige-100 text-charcoal-700 text-xs font-medium">3 séances</span>
+                            </div>
+                            <div class="mb-6">
+                                <span class="text-4xl font-serif font-semibold text-sage-600">185 €</span>
+                                <span class="text-xs text-charcoal-700 ml-1">(soit ~61 € / séance)</span>
+                            </div>
+                            <p class="text-sm text-charcoal-700 mb-6 leading-relaxed">
+                                Un accompagnement sur mesure pour ancrer les bienfaits dans la durée (stress chronique, troubles du sommeil, changement de saison).
+                            </p>
+                            <ul class="space-y-3 text-sm text-charcoal-700 mb-8">
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-sage-500 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    3 séances complètes d'1h15
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-sage-500 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Suivi évolutif entre chaque rendez-vous
+                                </li>
+                                <li class="flex items-center">
+                                    <svg class="w-4 h-4 text-sage-500 mr-2.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    Valable 6 mois
+                                </li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="selectSession('Forfait Suivi (3 séances - 185 €)')" class="w-full py-3.5 px-6 rounded-full border border-sage-600 text-sage-700 font-medium hover:bg-sage-50 transition-colors">
+                            Choisir ce forfait
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Contact & Prise de rendez-vous -->
+        <section id="contact" class="py-20 lg:py-28 bg-beige-100/70 border-t border-beige-200/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Colonne gauche : Coordonnées et Horaires -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <div>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-charcoal-900 mb-4">
+                                Prendre rendez-vous
+                            </h2>
+                            <p class="text-charcoal-700 leading-relaxed">
+                                Vous souhaitez réserver une séance ou poser une question ? Remplissez le formulaire ci-contre ou contactez-moi directement.
+                            </p>
+                        </div>
+
+                        <!-- Coordonnées modifiables -->
+                        <div class="bg-white rounded-2xl p-6 border border-beige-200 space-y-5">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 rounded-xl bg-sage-50 text-sage-600 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-charcoal-900">Adresse du cabinet</h3>
+                                    <p class="text-sm text-charcoal-700 mt-0.5">14 Rue des Tilleuls, 4140 Sprimont</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 rounded-xl bg-sage-50 text-sage-600 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-charcoal-900">Téléphone</h3>
+                                    <p class="text-sm text-charcoal-700 mt-0.5">+32 4 123 45 67</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 rounded-xl bg-sage-50 text-sage-600 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-semibold text-charcoal-900">Email</h3>
+                                    <p class="text-sm text-charcoal-700 mt-0.5">contact@harmonie-reflexologie.be</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Horaires d'ouverture -->
+                        <div class="bg-white rounded-2xl p-6 border border-beige-200">
+                            <h3 class="text-sm font-semibold text-charcoal-900 mb-4 flex items-center">
+                                <svg class="w-4 h-4 text-sage-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                Horaires d'ouverture
+                            </h3>
+                            <ul class="space-y-2 text-sm text-charcoal-700">
+                                <li class="flex justify-between"><span>Lundi - Vendredi</span><span class="font-medium text-charcoal-900">09h00 - 19h00</span></li>
+                                <li class="flex justify-between"><span>Samedi</span><span class="font-medium text-charcoal-900">09h30 - 14h00</span></li>
+                                <li class="flex justify-between text-charcoal-700/70"><span>Dimanche</span><span>Fermé</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Colonne droite : Formulaire interactif -->
+                    <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-beige-200 shadow-sm">
+                        <form id="booking-form" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-sm font-medium text-charcoal-800 mb-2">Nom &amp; Prénom *</label>
+                                    <input type="text" id="name" name="name" required placeholder="Camille Dupont" class="w-full px-4 py-3 rounded-xl border border-beige-300 bg-beige-50/50 text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent transition-all">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-sm font-medium text-charcoal-800 mb-2">Téléphone *</label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="0470 12 34 56" class="w-full px-4 py-3 rounded-xl border border-beige-300 bg-beige-50/50 text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-charcoal-800 mb-2">Adresse email *</label>
+                                <input type="email" id="email" name="email" required placeholder="camille.dupont@exemple.be" class="w-full px-4 py-3 rounded-xl border border-beige-300 bg-beige-50/50 text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent transition-all">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="session-type" class="block text-sm font-medium text-charcoal-800 mb-2">Type de séance</label>
+                                    <select id="session-type" name="session-type" class="w-full px-4 py-3 rounded-xl border border-beige-300 bg-beige-50/50 text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent transition-all">
+                                        <option value="Séance Complète (1h15 - 70 €)">Séance Complète (1h15 - 70 €)</option>
+                                        <option value="Séance Découverte (45 min - 50 €)">Séance Découverte (45 min - 50 €)</option>
+                                        <option value="Forfait Suivi (3 séances - 185 €)">Forfait Suivi (3 séances - 185 €)</option>
+                                        <option value="Renseignement général">Simple renseignement</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="preferred-date" class="block text-sm font-medium text-charcoal-800 mb-2">Disponibilité souhaitée</label>
+                                    <input type="date" id="preferred-date" name="preferred-date" class="w-full px-4 py-3 rounded-xl border border-beige-300 bg-beige-50/50 text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-charcoal-800 mb-2">Message ou précisions</label>
+                                <textarea id="message" name="message" rows="4" placeholder="Précisez vos attentes, créneaux préférés (matin / après-midi) ou toute question..." class="w-full px-4 py-3 rounded-xl border border-beige-300 bg-beige-50/50 text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent transition-all resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 px-6 rounded-full bg-sage-600 text-white font-medium hover:bg-sage-700 transition-all shadow-md hover:shadow-lg">
+                                Envoyer ma demande de rendez-vous
+                            </button>
+
+                            <!-- Message de confirmation interactif (sans alert) -->
+                            <div id="form-feedback" class="hidden rounded-2xl p-4 bg-sage-50 border border-sage-200 text-sage-700 text-sm text-center">
+                                Merci ! Votre demande de rendez-vous a bien été enregistrée. Je vous recontacterai très rapidement pour confirmer le créneau.
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page sobre -->
+    <footer class="bg-charcoal-900 text-beige-200 py-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <span class="font-serif text-2xl font-semibold text-white">Harmonie Réflexologie</span>
+                    <p class="text-xs text-beige-300/80 mt-1">La réflexologie est une pratique de bien-être qui ne se substitue pas à un avis ou traitement médical.</p>
+                </div>
+                <div class="flex space-x-6 text-sm">
+                    <a href="#accueil" class="hover:text-white transition-colors">Accueil</a>
+                    <a href="#reflexologie" class="hover:text-white transition-colors">La réflexologie</a>
+                    <a href="#tarifs" class="hover:text-white transition-colors">Tarifs</a>
+                    <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+                </div>
+            </div>
+            <div class="border-t border-charcoal-800 mt-8 pt-8 text-center text-xs text-beige-300/60">
+                &copy; <span id="current-year"></span> Harmonie Réflexologie. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script JavaScript pour l'interactivité -->
+    <script>
+        // Mise à jour automatique de l'année dans le pied de page
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Gestion du menu mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden');
+            iconClose.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Fermer le menu mobile lorsqu'on clique sur un lien
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        // Pré-sélectionner une séance depuis les cartes Tarifs et faire défiler vers le formulaire
+        function selectSession(sessionName) {
+            const selectElement = document.getElementById('session-type');
+            if (selectElement) {
+                selectElement.value = sessionName;
+            }
+            const contactSection = document.getElementById('contact');
+            if (contactSection) {
+                contactSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Gestion de la soumission du formulaire de contact
+        const bookingForm = document.getElementById('booking-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Affichage du message de confirmation
+            formFeedback.classList.remove('hidden');
+            
+            // Réinitialisation du formulaire
+            bookingForm.reset();
+
+            // Masquer le message après 7 secondes
+            setTimeout(() => {
+                formFeedback.classList.add('hidden');
+            }, 7000);
+        });
+    </script>
+</body>
+</html>
