@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votre Réflexologue | Harmonie Réflexologie</title>
+    <style>
+        :root { --primary: #4A7C59; --primary-dark: #365c41; --secondary: #F4F1EA; --text: #2C3333; --white: #FFFFFF; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text); line-height: 1.6; }
+        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 1.5rem; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 4px; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.8rem; color: var(--primary); cursor: pointer; }
+        .page-banner { background: var(--secondary); padding: 3.5rem 1.5rem; text-align: center; }
+        .page-banner h1 { color: var(--primary); font-size: 2.2rem; margin-bottom: 0.5rem; }
+        section { max-width: 1100px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+        .profile-grid { display: grid; grid-template-columns: 350px 1fr; gap: 3rem; align-items: start; }
+        img.portrait { width: 100%; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        h2 { color: var(--primary); margin-bottom: 1rem; font-size: 1.7rem; }
+        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+        .value-box { background: var(--secondary); padding: 1.5rem; border-radius: 10px; }
+        .value-box h3 { color: var(--primary); margin-bottom: 0.5rem; }
+        .btn { display: inline-block; background: var(--primary); color: var(--white); padding: 0.8rem 1.6rem; border-radius: 30px; text-decoration: none; font-weight: 600; margin-top: 1.5rem; }
+        footer { background: var(--text); color: var(--white); text-align: center; padding: 2.5rem 1.5rem; margin-top: 2rem; }
+        footer p { color: #ccc; font-size: 0.9rem; margin-top: 0.5rem; }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); padding: 1.5rem; box-shadow: 0 5px 10px rgba(0,0,0,0.1); text-align: center; }
+            .nav-links.open { display: flex; }
+            .profile-grid, .values-grid { grid-template-columns: 1fr; }
+            img.portrait { max-width: 320px; margin: 0 auto; display: block; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <a href="index.html" class="logo">Harmonie Réflexologie</a>
+        <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="reflexologie.html">La Réflexologie</a></li>
+            <li><a href="praticien.html" class="active">Votre Réflexologue</a></li>
+            <li><a href="seances.html">Séances & Tarifs</a></li>
+            <li><a href="contact.html">Prendre rendez-vous</a></li>
+        </ul>
+    </div>
+</header>
+
+<div class="page-banner">
+    <h1>Votre Réflexologue</h1>
+    <p>Parcours, approche et philosophie d'accompagnement</p>
+</div>
+
+<section>
+    <div class="profile-grid">
+        <div>
+            <!-- Remplacez l'URL par 'images/portrait.jpg' -->
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Portrait du réflexologue" class="portrait">
+        </div>
+        <div>
+            <h2>Bienvenue dans mon cabinet</h2>
+            <p>Passionné(e) par les approches naturelles de santé et le mieux-être global, je me suis formé(e) à la réflexologie plantaire et palmaire afin d'offrir un accompagnement respectueux du rythme et de l'histoire de chacun.</p>
+            <br>
+            <p>Chaque séance débute par un temps d'écoute bienveillant permettant de cerner vos attentes, votre niveau de fatigue ou vos tensions physiques. Le protocole est ensuite entièrement personnalisé pour répondre aux besoins précis de votre corps le jour de la rencontre.</p>
+            <br>
+            <h3>Formations & Certifications</h3>
+            <ul style="margin-left: 1.2rem; margin-top: 0.5rem;">
+                <li>Certificat en Réflexologie Plantaire et Palmaire — [Nom de votre école / organisme]</li>
+                <li>Formation complémentaire en gestion du stress et relaxation</li>
+                <li>Membre [Nom d'une éventuelle fédération, ex: BeVo / Fédération Belge des Réflexologues]</li>
+            </ul>
+            <a href="contact.html" class="btn">Me contacter</a>
+        </div>
+    </div>
+
+    <div class="values-grid">
+        <div class="value-box">
+            <h3>Écoute & Bienveillance</h3>
+            <p>Un accueil sans jugement dans un cadre calme, chaleureux et strictement confidentiel.</p>
+        </div>
+        <div class="value-box">
+            <h3>Approche sur mesure</h3>
+            <p>Aucune séance ne se ressemble : le toucher et les zones travaillées s'adaptent à votre sensibilité.</p>
+        </div>
+        <div class="value-box">
+            <h3>Complémentarité</h3>
+            <p>Un accompagnement en harmonie avec votre parcours de santé et les recommandations médicales.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <strong>Harmonie Réflexologie</strong>
+    <p>Sur rendez-vous uniquement • Tél : 0470 00 00 00</p>
+</footer>
+
+</body>
+</html>
