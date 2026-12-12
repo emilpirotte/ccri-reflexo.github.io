@@ -3,59 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Accueil | Cabinet de Réflexologie</title>
-    <style>
-        :root {
-            --primary: #4A7C59;
-            --primary-dark: #365c41;
-            --secondary: #F4F1EA;
-            --accent: #D4A373;
-            --text: #2C3333;
-            --text-light: #5C6666;
-            --white: #FFFFFF;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text); line-height: 1.6; background-color: var(--white); }
-        
-        /* Navigation & Mobile Menu */
-        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000; }
-        .nav-container { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.4rem; font-weight: 700; color: var(--primary); text-decoration: none; }
-        .nav-links { display: flex; list-style: none; gap: 1.5rem; }
-        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; transition: color 0.3s; }
-        .nav-links a:hover, .nav-links a.active { color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 4px; }
-        .menu-toggle { display: none; background: none; border: none; font-size: 1.8rem; color: var(--primary); cursor: pointer; }
-
-        /* Hero Section */
-        .hero { background: linear-gradient(rgba(44, 51, 51, 0.55), rgba(44, 51, 51, 0.55)), url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat; color: var(--white); text-align: center; padding: 6rem 1.5rem; }
-        .hero h1 { font-size: 2.6rem; margin-bottom: 1rem; }
-        .hero p { font-size: 1.2rem; max-width: 650px; margin: 0 auto 2rem; }
-        .btn { display: inline-block; background: var(--primary); color: var(--white); padding: 0.9rem 1.8rem; border-radius: 30px; text-decoration: none; font-weight: 600; transition: background 0.3s; }
-        .btn:hover { background: var(--primary-dark); }
-
-        /* Sections */
-        section { max-width: 1100px; margin: 0 auto; padding: 4rem 1.5rem; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
-        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
-        img.responsive { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); object-fit: cover; }
-        .card { background: var(--secondary); padding: 2rem; border-radius: 12px; }
-        .card h3 { color: var(--primary); margin-bottom: 0.8rem; }
-        h2 { font-size: 2rem; color: var(--primary); margin-bottom: 1rem; }
-
-        /* Footer */
-        footer { background: var(--text); color: var(--white); text-align: center; padding: 2.5rem 1.5rem; margin-top: 3rem; }
-        footer p { color: #ccc; font-size: 0.9rem; margin-top: 0.5rem; }
-
-        /* Responsive GSM */
-        @media (max-width: 768px) {
-            .menu-toggle { display: block; }
-            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); padding: 1.5rem; box-shadow: 0 5px 10px rgba(0,0,0,0.1); text-align: center; }
-            .nav-links.open { display: flex; }
-            .hero { padding: 4rem 1rem; }
-            .hero h1 { font-size: 1.9rem; }
-            .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 2rem; }
-        }
-    </style>
+    <title>Accueil | Harmonie Réflexologie</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -73,46 +22,47 @@
     </div>
 </header>
 
-<div class="hero">
-    <h1>Retrouvez votre équilibre naturel</h1>
-    <p>Une approche douce et personnalisée pour apaiser les tensions, relancer votre énergie et accompagner votre bien-être au quotidien.</p>
-    <a href="contact.html" class="btn">Prendre rendez-vous</a>
-</div>
-
-<section class="grid-2">
-    <div>
-        <h2>Un espace dédié à votre sérénité</h2>
-        <p>La réflexologie est une pratique manuelle ancestrale qui considère l'individu dans sa globalité. Par des pressions ciblées sur des zones réflexes situées principalement sous les pieds, elle permet de stimuler les capacités d'autorégulation de votre organisme.</p>
-        <br>
-        <p>Que vous cherchiez à évacuer le stress, améliorer votre sommeil ou soulager des tensions physiques, chaque séance est adaptée à vos besoins du moment.</p>
-        <br>
-        <a href="reflexologie.html" class="btn">Découvrir la méthode</a>
+<main>
+    <div class="hero">
+        <h1>Retrouvez votre équilibre naturel</h1>
+        <p>Une approche douce et personnalisée pour apaiser les tensions, relancer votre énergie et accompagner votre bien-être au quotidien.</p>
+        <a href="contact.html" class="btn">Prendre rendez-vous</a>
     </div>
-    <div>
-        <!-- Remplacez l'URL par 'images/cabinet.jpg' une fois votre photo ajoutée sur GitHub -->
-        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80" alt="Espace de détente et réflexologie" class="responsive">
-    </div>
-</section>
 
-<section style="background: var(--secondary); max-width: 100%;">
-    <div style="max-width: 1100px; margin: 0 auto;">
-        <h2 style="text-align: center;">Les bienfaits au quotidien</h2>
-        <div class="grid-3">
-            <div class="card" style="background: var(--white);">
-                <h3>Apaisement du stress</h3>
-                <p>Libère les tensions nerveuses et favorise une détente physique et mentale profonde dès la première séance.</p>
-            </div>
-            <div class="card" style="background: var(--white);">
-                <h3>Équilibre circulatoire</h3>
-                <p>Stimule la circulation sanguine et lymphatique, soulageant la sensation de jambes lourdes et favorisant l'élimination.</p>
-            </div>
-            <div class="card" style="background: var(--white);">
-                <h3>Vitalité & Sommeil</h3>
-                <p>Aide l'organisme à retrouver un rythme naturel pour un sommeil plus réparateur et un regain d'énergie.</p>
+    <section class="container grid-2">
+        <div>
+            <h2>Un espace dédié à votre sérénité</h2>
+            <p>La réflexologie est une pratique manuelle ancestrale qui considère l'individu dans sa globalité. Par des pressions ciblées sur des zones réflexes situées principalement sous les pieds, elle permet de stimuler les capacités d'autorégulation de votre organisme.</p>
+            <br>
+            <p>Que vous cherchiez à évacuer le stress, améliorer votre sommeil ou soulager des tensions physiques, chaque séance est adaptée à vos besoins du moment.</p>
+            <br>
+            <a href="reflexologie.html" class="btn">Découvrir la méthode</a>
+        </div>
+        <div>
+            <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=800&q=80" alt="Espace de détente et réflexologie" class="responsive">
+        </div>
+    </section>
+
+    <section class="section-alt">
+        <div class="section-alt-inner">
+            <h2 style="text-align: center; margin-bottom: 2rem;">Les bienfaits au quotidien</h2>
+            <div class="grid-3">
+                <div class="card-white">
+                    <h3>Apaisement du stress</h3>
+                    <p>Libère les tensions nerveuses et favorise une détente physique et mentale profonde dès la première séance.</p>
+                </div>
+                <div class="card-white">
+                    <h3>Équilibre circulatoire</h3>
+                    <p>Stimule la circulation sanguine et lymphatique, soulageant la sensation de jambes lourdes et favorisant l'élimination.</p>
+                </div>
+                <div class="card-white">
+                    <h3>Vitalité & Sommeil</h3>
+                    <p>Aide l'organisme à retrouver un rythme naturel pour un sommeil plus réparateur et un regain d'énergie.</p>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+</main>
 
 <footer>
     <strong>Harmonie Réflexologie</strong>
