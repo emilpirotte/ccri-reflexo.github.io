@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Séances & Tarifs | Harmonie Réflexologie</title>
+    <style>
+        :root { --primary: #4A7C59; --primary-dark: #365c41; --secondary: #F4F1EA; --text: #2C3333; --white: #FFFFFF; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text); line-height: 1.6; }
+        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 1.5rem; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 4px; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.8rem; color: var(--primary); cursor: pointer; }
+        .page-banner { background: var(--secondary); padding: 3.5rem 1.5rem; text-align: center; }
+        .page-banner h1 { color: var(--primary); font-size: 2.2rem; margin-bottom: 0.5rem; }
+        section { max-width: 1100px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+        .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 3.5rem; }
+        .price-card { border: 1px solid #e0e0e0; border-radius: 12px; padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; background: var(--white); box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+        .price-card.featured { border: 2px solid var(--primary); background: var(--secondary); }
+        .price-card h3 { color: var(--primary); font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .duration { color: #666; font-size: 0.95rem; margin-bottom: 1rem; }
+        .price { font-size: 2rem; font-weight: 700; color: var(--text); margin: 1rem 0; }
+        .btn { display: block; text-align: center; background: var(--primary); color: var(--white); padding: 0.8rem; border-radius: 25px; text-decoration: none; font-weight: 600; margin-top: 1.5rem; }
+        .steps { background: var(--secondary); padding: 2.5rem; border-radius: 12px; }
+        .steps h2 { color: var(--primary); margin-bottom: 1.2rem; }
+        .step-item { margin-bottom: 1rem; }
+        footer { background: var(--text); color: var(--white); text-align: center; padding: 2.5rem 1.5rem; margin-top: 2rem; }
+        footer p { color: #ccc; font-size: 0.9rem; margin-top: 0.5rem; }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); padding: 1.5rem; box-shadow: 0 5px 10px rgba(0,0,0,0.1); text-align: center; }
+            .nav-links.open { display: flex; }
+            .pricing-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <a href="index.html" class="logo">Harmonie Réflexologie</a>
+        <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="reflexologie.html">La Réflexologie</a></li>
+            <li><a href="praticien.html">Votre Réflexologue</a></li>
+            <li><a href="seances.html" class="active">Séances & Tarifs</a></li>
+            <li><a href="contact.html">Prendre rendez-vous</a></li>
+        </ul>
+    </div>
+</header>
+
+<div class="page-banner">
+    <h1>Séances & Tarifs</h1>
+    <p>Des formules adaptées à vos besoins de détente et de suivi</p>
+</div>
+
+<section>
+    <div class="pricing-grid">
+        <div class="price-card">
+            <div>
+                <h3>Séance Découverte / Détente</h3>
+                <div class="duration">Durée : 45 minutes</div>
+                <p>Idéale pour une première approche ou pour s'accorder une pause relaxante ciblée sur la détente nerveuse.</p>
+            </div>
+            <div>
+                <div class="price">50 €</div>
+                <a href="contact.html" class="btn">Réserver</a>
+            </div>
+        </div>
+
+        <div class="price-card featured">
+            <div>
+                <h3>Séance Complète</h3>
+                <div class="duration">Durée : 60 minutes</div>
+                <p>Bilan personnalisé en début de séance suivi d'un protocole complet de réflexologie plantaire adapté à vos besoins.</p>
+            </div>
+            <div>
+                <div class="price">60 €</div>
+                <a href="contact.html" class="btn">Réserver</a>
+            </div>
+        </div>
+
+        <div class="price-card">
+            <div>
+                <h3>Forfait Suivi (3 séances)</h3>
+                <div class="duration">3 x 60 minutes</div>
+                <p>Recommandé pour ancrer les bienfaits sur la durée (stress chronique, sommeil, changement de saison).</p>
+            </div>
+            <div>
+                <div class="price">165 €</div>
+                <a href="contact.html" class="btn">Réserver</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="steps">
+        <h2>Déroulement d'une séance</h2>
+        <div class="step-item"><strong>1. Accueil et échange (10 min) :</strong> Nous faisons le point sur votre état général, vos attentes et vos éventuelles contre-indications.</div>
+        <div class="step-item"><strong>2. Installation confortable :</strong> Vous restez habillé(e) (seuls les pieds et le bas des mollets sont découverts) et vous vous installez sur une table de soin chauffée ou un fauteuil relaxant.</div>
+        <div class="step-item"><strong>3. Le soin réflexologique (45 min) :</strong> Mouvements de relaxation suivis de pressions douces et précises sur les zones réflexes.</div>
+        <div class="step-item"><strong>4. Retour au calme (5 min) :</strong> Un temps d'intégration autour d'un verre d'eau ou d'une tisane pour partager vos ressentis.</div>
+    </div>
+</section>
+
+<footer>
+    <strong>Harmonie Réflexologie</strong>
+    <p>Paiement en espèces ou par application mobile (Payconiq / Bancontact) • Bon cadeau disponible sur demande</p>
+</footer>
+
+</body>
+</html>
