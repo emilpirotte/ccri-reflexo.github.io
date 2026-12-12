@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prendre rendez-vous | Harmonie Réflexologie</title>
+    <style>
+        :root { --primary: #4A7C59; --primary-dark: #365c41; --secondary: #F4F1EA; --text: #2C3333; --white: #FFFFFF; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text); line-height: 1.6; }
+        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.4rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; list-style: none; gap: 1.5rem; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 4px; }
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.8rem; color: var(--primary); cursor: pointer; }
+        .page-banner { background: var(--secondary); padding: 3.5rem 1.5rem; text-align: center; }
+        .page-banner h1 { color: var(--primary); font-size: 2.2rem; margin-bottom: 0.5rem; }
+        section { max-width: 1100px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; }
+        .info-card { background: var(--secondary); padding: 2rem; border-radius: 12px; }
+        .info-card h2 { color: var(--primary); margin-bottom: 1.2rem; }
+        .info-item { margin-bottom: 1.2rem; }
+        form { display: flex; flex-direction: column; gap: 1rem; }
+        label { font-weight: 600; font-size: 0.95rem; }
+        input, select, textarea { width: 100%; padding: 0.85rem; border: 1px solid #ccc; border-radius: 8px; font-family: inherit; font-size: 1rem; }
+        button.submit-btn { background: var(--primary); color: var(--white); border: none; padding: 1rem; border-radius: 30px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+        button.submit-btn:hover { background: var(--primary-dark); }
+        footer { background: var(--text); color: var(--white); text-align: center; padding: 2.5rem 1.5rem; margin-top: 2rem; }
+        footer p { color: #ccc; font-size: 0.9rem; margin-top: 0.5rem; }
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); padding: 1.5rem; box-shadow: 0 5px 10px rgba(0,0,0,0.1); text-align: center; }
+            .nav-links.open { display: flex; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <a href="index.html" class="logo">Harmonie Réflexologie</a>
+        <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">☰</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="reflexologie.html">La Réflexologie</a></li>
+            <li><a href="praticien.html">Votre Réflexologue</a></li>
+            <li><a href="seances.html">Séances & Tarifs</a></li>
+            <li><a href="contact.html" class="active">Prendre rendez-vous</a></li>
+        </ul>
+    </div>
+</header>
+
+<div class="page-banner">
+    <h1>Prendre rendez-vous</h1>
+    <p>Contactez-moi par téléphone ou via le formulaire ci-dessous</p>
+</div>
+
+<section class="contact-grid">
+    <div class="info-card">
+        <h2>Informations pratiques</h2>
+        <div class="info-item">
+            <strong>Adresse du cabinet :</strong><br>
+            Rue Exemple 12, 4140 Sprimont
+        </div>
+        <div class="info-item">
+            <strong>Téléphone :</strong><br>
+            <a href="tel:+32470000000" style="color: var(--primary); font-weight: 600; text-decoration: none;">0470 00 00 00</a>
+        </div>
+        <div class="info-item">
+            <strong>E-mail :</strong><br>
+            contact@votre-domaine.be
+        </div>
+        <div class="info-item">
+            <strong>Horaires :</strong><br>
+            Du lundi au vendredi : 9h00 – 19h00<br>
+            Samedi : 9h00 – 13h00<br>
+            <em>Uniquement sur rendez-vous</em>
+        </div>
+        <div class="info-item">
+            <strong>Accès :</strong><br>
+            Parking aisé devant le cabinet.
+        </div>
+    </div>
+
+    <div>
+        <h2 style="color: var(--primary); margin-bottom: 1rem;">Demande de rendez-vous</h2>
+        <form id="rdvForm" onsubmit="envoyerDemande(event)">
+            <div>
+                <label for="nom">Nom et Prénom *</label>
+                <input type="text" id="nom" required placeholder="Votre nom complet">
+            </div>
+            <div>
+                <label for="tel">Téléphone *</label>
+                <input type="tel" id="tel" required placeholder="0470 00 00 00">
+            </div>
+            <div>
+                <label for="seance">Type de séance souhaitée</label>
+                <select id="seance">
+                    <option value="Séance Complète (60 min - 60€)">Séance Complète (60 min - 60 €)</option>
+                    <option value="Séance Découverte (45 min - 50€)">Séance Découverte (45 min - 50 €)</option>
+                    <option value="Forfait 3 séances (165€)">Forfait Suivi 3 séances (165 €)</option>
+                    <option value="Bon cadeau">Demande de bon cadeau</option>
+                </select>
+            </div>
+            <div>
+                <label for="dispo">Vos disponibilités (jours / moments de la journée)</label>
+                <textarea id="dispo" rows="4" placeholder="Ex : Le mardi en fin d'après-midi ou le samedi matin..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Préparer l'envoi par e-mail</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <strong>Harmonie Réflexologie</strong>
+    <p>Sur rendez-vous uniquement • Tél : 0470 00 00 00</p>
+</footer>
+
+<script>
+function envoyerDemande(e) {
+    e.preventDefault();
+    const nom = document.getElementById('nom').value;
+    const tel = document.getElementById('tel').value;
+    const seance = document.getElementById('seance').value;
+    const dispo = document.getElementById('dispo').value;
+
+    // Remplacez l'adresse ci-dessous par votre véritable adresse e-mail
+    const votreEmail = "contact@votre-domaine.be";
+    const sujet = encodeURIComponent("Demande de RDV Réflexologie - " + nom);
+    const corps = encodeURIComponent(
+        "Bonjour,\n\nJe souhaite prendre rendez-vous :\n\n" +
+        "- Nom : " + nom + "\n" +
+        "- Téléphone : " + tel + "\n" +
+        "- Séance : " + seance + "\n" +
+        "- Disponibilités : " + dispo + "\n\nCordialement."
+    );
+
+    window.location.href = `mailto:${votreEmail}?subject=${sujet}&body=${corps}`;
+}
+</script>
+
+</body>
+</html>
