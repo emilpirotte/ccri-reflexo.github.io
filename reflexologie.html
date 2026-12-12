@@ -4,35 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>La Réflexologie | Harmonie Réflexologie</title>
-    <style>
-        :root { --primary: #4A7C59; --primary-dark: #365c41; --secondary: #F4F1EA; --text: #2C3333; --white: #FFFFFF; }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: var(--text); line-height: 1.6; }
-        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000; }
-        .nav-container { max-width: 1100px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.4rem; font-weight: 700; color: var(--primary); text-decoration: none; }
-        .nav-links { display: flex; list-style: none; gap: 1.5rem; }
-        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; }
-        .nav-links a:hover, .nav-links a.active { color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 4px; }
-        .menu-toggle { display: none; background: none; border: none; font-size: 1.8rem; color: var(--primary); cursor: pointer; }
-        .page-banner { background: var(--secondary); padding: 3.5rem 1.5rem; text-align: center; }
-        .page-banner h1 { color: var(--primary); font-size: 2.2rem; margin-bottom: 0.5rem; }
-        section { max-width: 1100px; margin: 0 auto; padding: 3.5rem 1.5rem; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-bottom: 3rem; }
-        img.responsive { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
-        h2 { color: var(--primary); margin-bottom: 1rem; font-size: 1.7rem; }
-        ul.styled-list { margin-left: 1.2rem; margin-top: 0.8rem; }
-        ul.styled-list li { margin-bottom: 0.6rem; }
-        .notice { background: var(--secondary); border-left: 4px solid var(--primary); padding: 1.5rem; border-radius: 6px; margin-top: 2rem; }
-        footer { background: var(--text); color: var(--white); text-align: center; padding: 2.5rem 1.5rem; }
-        footer p { color: #ccc; font-size: 0.9rem; margin-top: 0.5rem; }
-        @media (max-width: 768px) {
-            .menu-toggle { display: block; }
-            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); padding: 1.5rem; box-shadow: 0 5px 10px rgba(0,0,0,0.1); text-align: center; }
-            .nav-links.open { display: flex; }
-            .grid-2 { grid-template-columns: 1fr; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -50,50 +22,51 @@
     </div>
 </header>
 
-<div class="page-banner">
-    <h1>Comprendre la Réflexologie</h1>
-    <p>Une technique naturelle fondée sur la cartographie des zones réflexes du corps</p>
-</div>
-
-<section>
-    <div class="grid-2">
-        <div>
-            <h2>Comment ça fonctionne ?</h2>
-            <p>Chaque organe, glande ou partie du corps correspond à une zone précise située sur les pieds (réflexologie plantaire), les mains (réflexologie palmaire) ou le visage.</p>
-            <br>
-            <p>En exerçant un toucher spécifique et rythmé sur ces zones réflexes, le praticien envoie un message nerveux qui favorise le relâchement des tensions et soutient l'équilibre global (l'homéostasie) de l'organisme.</p>
-        </div>
-        <div>
-            <!-- Remplacez l'URL par 'images/pieds.jpg' -->
-            <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80" alt="Soin de réflexologie plantaire" class="responsive">
-        </div>
+<main>
+    <div class="page-banner">
+        <h1>Comprendre la Réflexologie</h1>
+        <p>Une technique naturelle fondée sur la cartographie des zones réflexes du corps</p>
     </div>
 
-    <div class="grid-2">
-        <div>
-            <!-- Remplacez l'URL par 'images/detente.jpg' -->
-            <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Ambiance apaisante" class="responsive">
+    <section class="container">
+        <div class="grid-2" style="margin-bottom: 3.5rem;">
+            <div>
+                <h2>Comment ça fonctionne ?</h2>
+                <p>Chaque organe, glande ou partie du corps correspond à une zone précise située sur les pieds (réflexologie plantaire), les mains (réflexologie palmaire) ou le visage.</p>
+                <br>
+                <p>En exerçant un toucher spécifique et rythmé sur ces zones réflexes, le praticien envoie un message nerveux qui favorise le relâchement des tensions et soutient l'équilibre global (l'homéostasie) de l'organisme.</p>
+            </div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80" alt="Soin de réflexologie plantaire" class="responsive">
+            </div>
         </div>
-        <div>
-            <h2>Pour quels motifs consulter ?</h2>
-            <ul class="styled-list">
-                <li><strong>Gestion du stress :</strong> anxiété, surmenage, fatigue nerveuse ou émotionnelle.</li>
-                <li><strong>Troubles du sommeil :</strong> difficultés d'endormissement, réveils nocturnes.</li>
-                <li><strong>Tensions physiques :</strong> raideurs dorsales, cervicales, maux de tête liés à la tension.</li>
-                <li><strong>Confort digestif et circulatoire :</strong> digestion lente, sensation de jambes lourdes.</li>
-                <li><strong>Accompagnement préventif :</strong> à chaque changement de saison pour renforcer sa vitalité.</li>
-            </ul>
-        </div>
-    </div>
 
-    <div class="notice">
-        <strong>Précautions et contre-indications :</strong> La réflexologie plantaire est déconseillée en cas de phlébite, de thrombose récente, d'entorse ou de traumatisme récent du pied, ainsi que durant les trois premiers mois de grossesse. En cas de doute, demandez l'avis de votre médecin.
-    </div>
-</section>
+        <div class="grid-2" style="margin-bottom: 3rem;">
+            <div>
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=800&q=80" alt="Ambiance apaisante" class="responsive">
+            </div>
+            <div>
+                <h2>Pour quels motifs consulter ?</h2>
+                <ul class="styled-list">
+                    <li><strong>Gestion du stress :</strong> anxiété, surmenage, fatigue nerveuse ou émotionnelle.</li>
+                    <li><strong>Troubles du sommeil :</strong> difficultés d'endormissement, réveils nocturnes.</li>
+                    <li><strong>Tensions physiques :</strong> raideurs dorsales, cervicales, maux de tête liés à la tension.</li>
+                    <li><strong>Confort digestif et circulatoire :</strong> digestion lente, sensation de jambes lourdes.</li>
+                    <li><strong>Accompagnement préventif :</strong> à chaque changement de saison pour renforcer sa vitalité.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="notice">
+            <strong>Précautions et contre-indications :</strong> La réflexologie plantaire est déconseillée en cas de phlébite, de thrombose récente, d'entorse ou de traumatisme récent du pied, ainsi que durant les trois premiers mois de grossesse. En cas de doute, demandez l'avis de votre médecin.
+        </div>
+    </section>
+</main>
 
 <footer>
     <strong>Harmonie Réflexologie</strong>
     <p>Sur rendez-vous uniquement • Tél : 0470 00 00 00</p>
+    <p>La réflexologie ne remplace pas un suivi médical et ne pose aucun diagnostic.</p>
 </footer>
 
 </body>
