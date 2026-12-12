@@ -27,7 +27,7 @@ main {
     flex: 1;
 }
 
-/* --- En-tête et Navigation --- */
+/* --- En-tête et Navigation (avec logo) --- */
 header {
     background: var(--white);
     box-shadow: 0 2px 10px rgba(0,0,0,0.06);
@@ -39,66 +39,62 @@ header {
 .nav-container {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 1rem 1.5rem;
+    padding: 0.7rem 1.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
 .logo {
-    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.35rem;
     font-weight: 700;
     color: var(--primary);
     text-decoration: none;
 }
 
-.nav-links {
-    display: flex;
-    list-style: none;
-    gap: 1.5rem;
+.logo img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
 }
 
-.nav-links a {
-    text-decoration: none;
-    color: var(--text);
-    font-weight: 500;
-    transition: color 0.3s;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: var(--primary);
-    border-bottom: 2px solid var(--primary);
-    padding-bottom: 4px;
-}
-
-.menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 1.8rem;
-    color: var(--primary);
-    cursor: pointer;
-}
-
-/* --- Bannières --- */
+/* --- Bannière Accueil avec photo du cabinet et cadre lisible --- */
 .hero {
-    background: linear-gradient(rgba(44, 51, 51, 0.55), rgba(44, 51, 51, 0.55)), url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
-    color: var(--white);
+    background: url('images/cabinet-accueil.png') center/cover no-repeat;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+}
+
+.hero-card {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(6px);
+    max-width: 720px;
+    padding: 2.8rem 2.5rem;
+    border-radius: 16px;
     text-align: center;
-    padding: 6rem 1.5rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(74, 124, 89, 0.25);
 }
 
-.hero h1 {
-    font-size: 2.6rem;
+.hero-card h1 {
+    color: var(--primary);
+    font-size: 2.4rem;
     margin-bottom: 1rem;
+    line-height: 1.25;
 }
 
-.hero p {
-    font-size: 1.2rem;
-    max-width: 650px;
+.hero-card p {
+    color: var(--text);
+    font-size: 1.15rem;
     margin: 0 auto 2rem;
 }
+
 
 .page-banner {
     background: var(--secondary);
