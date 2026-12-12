@@ -61,6 +61,35 @@ header {
     object-fit: contain;
 }
 
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 4px;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--primary);
+    cursor: pointer;
+}
+
 /* --- Bannière Accueil avec photo du cabinet et cadre lisible --- */
 .hero {
     background: url('images/cabinet-accueil.png') center/cover no-repeat;
@@ -74,6 +103,7 @@ header {
 .hero-card {
     background: rgba(255, 255, 255, 0.90);
     backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     max-width: 720px;
     padding: 2.8rem 2.5rem;
     border-radius: 16px;
@@ -95,7 +125,7 @@ header {
     margin: 0 auto 2rem;
 }
 
-
+/* --- Bannières des pages intérieures --- */
 .page-banner {
     background: var(--secondary);
     padding: 3.5rem 1.5rem;
@@ -326,18 +356,14 @@ footer p {
     .menu-toggle {
         display: block;
     }
+
     .logo img {
         height: 38px;
     }
 
-    .hero-card {
-        padding: 1.8rem 1.3rem;
+    .logo span {
+        font-size: 1.15rem;
     }
-
-    .hero-card h1 {
-        font-size: 1.75rem;
-    }
-
 
     .nav-links {
         display: none;
@@ -357,11 +383,20 @@ footer p {
     }
 
     .hero {
-        padding: 4rem 1rem;
+        min-height: 60vh;
+        padding: 2.5rem 1rem;
     }
 
-    .hero h1 {
-        font-size: 1.9rem;
+    .hero-card {
+        padding: 1.8rem 1.3rem;
+    }
+
+    .hero-card h1 {
+        font-size: 1.75rem;
+    }
+
+    .hero-card p {
+        font-size: 1rem;
     }
 
     .grid-2, .grid-3, .profile-grid, .contact-grid {
