@@ -410,3 +410,38 @@ footer p {
         display: block;
     }
 }
+/* --- Pied de page géré depuis le modèle CSS --- */
+footer {
+    background: var(--text);
+    color: var(--white);
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+}
+
+/* Première ligne : nom de l'activité */
+footer::before {
+    content: "Harmonie Réflexologie";
+    display: block;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+}
+
+/* Deuxième ligne : infos pratiques */
+footer .footer-info::before {
+    content: "Sur rendez-vous uniquement • Tél : 0478 57 57 70";
+    display: block;
+    color: #cccccc;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+}
+
+/* Troisième ligne : mention légale */
+footer::after {
+    content: "La réflexologie ne remplace pas un suivi médical et ne pose aucun diagnostic.";
+    display: block;
+    color: #cccccc;
+    font-size: 0.9rem;
+}
+
