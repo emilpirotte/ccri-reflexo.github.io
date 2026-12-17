@@ -420,7 +420,7 @@ footer {
 
 /* Première ligne : nom de l'activité */
 footer::before {
-    content: "Harmonie Réflexologie";
+    content: "Racines - Réflexologie";
     display: block;
     font-weight: 700;
     font-size: 1.05rem;
